@@ -336,7 +336,7 @@
   
   <i class="fa fa-calendar"></i>
   
-  16 October 2023
+  <span>16 October 2023</span>
   
 </h2>
 <ul>
@@ -362,6 +362,12 @@
   
   
   <li>
+    <a href="code_mode_sandboxing_local_llms.html">
+      04 May - Sandboxing Code Mode for Local LLM Agents
+    </a>
+  </li>
+  
+  <li>
     <a href="arrow_ipc.html">
       31 October - Apache Arrow IPC
     </a>
@@ -383,6 +389,12 @@
   <a href="archive.html">Archives</a>
 </h3>
 <ul>
+  
+  
+  <li>
+    <a href="2026.html">2026 (1)</a>
+  </li>
+  
   
   
   <li>
@@ -443,7 +455,7 @@
 <h2>An example<a class="headerlink" href="#an-example" title="Permalink to this heading">#</a></h2>
 <p>Talking about tests is difficult because so much of the terminology is overloaded. Martin Fowler’s <a class="reference external" href="https://martinfowler.com/articles/mocksArentStubs.html">classic article</a> is helpful for cutting through the noise. Martin identifies two approaches to testing: <em>state verification</em> and <em>behaviour verification</em>. By its very nature, behaviour verification is more closely coupled to implementation details than state verification. But it often requires far less preparation work - test fixtures are often much simpler or non-existent. We can see this more clearly with an example.</p>
 <p>Let’s imagine an API for retrieving employee names and their job in a company:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">NewType</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">NewType</span>
 
 
 <span class="n">Name</span> <span class="o">=</span> <span class="n">NewType</span><span class="p">(</span><span class="s1">&#39;Name&#39;</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
@@ -451,17 +463,17 @@
 <span class="n">Employees</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Name</span><span class="p">,</span> <span class="n">Job</span><span class="p">]</span>
 
 
-<span class="k">class</span> <span class="nc">EmployeeAPI</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Employees</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">EmployeeAPI</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Employees</span><span class="p">:</span>
         <span class="o">...</span>
-    <span class="k">def</span> <span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">employees</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">employees</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="o">...</span>
-    <span class="k">def</span> <span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">employees</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">employees</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="o">...</span>
 </pre></div>
 </div>
 <p>Let’s also imagine a helper function <code class="docutils literal notranslate"><span class="pre">capitalise_employees_names</span></code>. A basic implementation might be:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">capitalise_employees_names</span><span class="p">(</span><span class="n">api</span><span class="p">:</span> <span class="n">EmployeeAPI</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">capitalise_employees_names</span><span class="p">(</span><span class="n">api</span><span class="p">:</span> <span class="n">EmployeeAPI</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">employees</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
     
     <span class="n">uncapitalised_employee_info</span><span class="p">,</span> <span class="n">capitalised_employee_info</span> <span class="o">=</span> <span class="n">_uncapitalised_and_capitalised</span><span class="p">(</span><span class="n">employees</span><span class="p">)</span>
@@ -475,30 +487,30 @@
 <h3>State verification<a class="headerlink" href="#state-verification" title="Permalink to this heading">#</a></h3>
 <p>Clearly it’s not reasonable to use the production <code class="docutils literal notranslate"><span class="pre">EmployeeAPI</span></code> in a test suite that might be run every day. Where exactly should the ‘state’ to be verified come from then? My preferred solution is to use a <a class="reference external" href="https://pythonspeed.com/articles/verified-fakes/">verified fake</a> (when possible). The gist of the idea is to design a test fixture that represents a simplified version of the original object to be tested. This fixture then acts as the single, authoritative version of this object in the test suite.</p>
 <p>Returning to our example, we might create our fake employee API using a Python <code class="docutils literal notranslate"><span class="pre">dict</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">FakeEmployeeAPI</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">FakeEmployeeAPI</span><span class="p">:</span>
     <span class="s2">&quot;A simplified implementation of EmployeeAPI&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">employees</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">employees</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_employees</span> <span class="o">=</span> <span class="n">employees</span>
     
-    <span class="k">def</span> <span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Employees</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Employees</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_employees</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     
-    <span class="k">def</span> <span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">employees</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">employees</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_employees</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">employees</span><span class="p">)</span>
         
-    <span class="k">def</span> <span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">employees</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span>  <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">employees</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span>  <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">employees</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_employees</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Now we are ready to write our test:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pytest</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
-<span class="k">def</span> <span class="nf">fake_api</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fake_api</span><span class="p">():</span>
     <span class="k">return</span> <span class="n">FakeEmployeeAPI</span><span class="p">({</span><span class="s2">&quot;john&quot;</span><span class="p">:</span> <span class="s2">&quot;sales&quot;</span><span class="p">,</span> <span class="s2">&quot;Alice&quot;</span><span class="p">:</span> <span class="s2">&quot;legal&quot;</span><span class="p">})</span>
 
-<span class="k">def</span> <span class="nf">test_capitalise_employees_names</span><span class="p">(</span><span class="n">fake_api</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_capitalise_employees_names</span><span class="p">(</span><span class="n">fake_api</span><span class="p">):</span>
     <span class="n">capitalise_employees_names</span><span class="p">(</span><span class="n">fake_api</span><span class="p">)</span>
     
     <span class="n">employees</span> <span class="o">=</span> <span class="n">fake_api</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
@@ -510,14 +522,14 @@
 <section id="behaviour-verification">
 <h3>Behaviour verification<a class="headerlink" href="#behaviour-verification" title="Permalink to this heading">#</a></h3>
 <p>With behaviour verification we don’t need to bother with writing any fake employee API. We can dive straight in to writing our test:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">unittest</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span>
 
-<span class="kn">from</span> <span class="nn">unittest.mock</span> <span class="kn">import</span> <span class="n">patch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">unittest.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">patch</span>
 
-<span class="k">class</span> <span class="nc">TestEmployeeAPIHelperFunctions</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TestEmployeeAPIHelperFunctions</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
     
     <span class="nd">@patch</span><span class="p">(</span><span class="s1">&#39;api.EmployeeAPI&#39;</span><span class="p">,</span> <span class="n">autospec</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">test_capitalise_employees_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mock_api</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_capitalise_employees_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mock_api</span><span class="p">):</span>
         <span class="n">mock_api</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">return_value</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;john&quot;</span><span class="p">:</span> <span class="s2">&quot;sales&quot;</span><span class="p">,</span> <span class="s2">&quot;Alice&quot;</span><span class="p">:</span> <span class="s2">&quot;legal&quot;</span><span class="p">}</span>
         <span class="n">capitalise_employees_names</span><span class="p">(</span><span class="n">mock_api</span><span class="p">)</span>
 
@@ -532,12 +544,12 @@
 <section id="an-inevitable-code-change">
 <h2>An inevitable code change<a class="headerlink" href="#an-inevitable-code-change" title="Permalink to this heading">#</a></h2>
 <p>After some time (and several incidents involving the loss of employee details…) the <code class="docutils literal notranslate"><span class="pre">EmployeeAPI</span></code> is extended with an <code class="docutils literal notranslate"><span class="pre">update</span></code> method:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">old_employee_info</span><span class="p">:</span> <span class="n">Employees</span><span class="p">,</span> <span class="n">new_employee_info</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">old_employee_info</span><span class="p">:</span> <span class="n">Employees</span><span class="p">,</span> <span class="n">new_employee_info</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="o">...</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">capitalise_employees_names</span></code> is also changed to take advantage of this improvement:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">capitalise_employees_names</span><span class="p">(</span><span class="n">api</span><span class="p">:</span> <span class="n">EmployeeAPI</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">capitalise_employees_names</span><span class="p">(</span><span class="n">api</span><span class="p">:</span> <span class="n">EmployeeAPI</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">employees</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
     <span class="n">old_employee_info</span><span class="p">,</span> <span class="n">new_employee_info</span> <span class="o">=</span> <span class="n">_uncapitalised_and_capitalised</span><span class="p">(</span><span class="n">employees</span><span class="p">)</span>
     <span class="n">api</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">old_employee_info</span><span class="p">,</span> <span class="n">new_employee_info</span><span class="p">)</span>  <span class="c1"># all changes now in a single API call!            </span>
@@ -547,7 +559,7 @@
 <section id="id1">
 <h3>State verification<a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h3>
 <p>When the state-verification test suite is run after the code change, an error should be raised indicating that the fake employee API is missing an <code class="docutils literal notranslate"><span class="pre">update</span></code> method. This error is straightforward to understand (the <code class="docutils literal notranslate"><span class="pre">EmployeeAPI</span></code> interface has just been updated after all) and in this example there is a straightforward addition to our fake employee API:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">old_employee_info</span><span class="p">:</span> <span class="n">Employees</span><span class="p">,</span> <span class="n">new_employee_info</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span>  <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">old_employee_info</span><span class="p">:</span> <span class="n">Employees</span><span class="p">,</span> <span class="n">new_employee_info</span><span class="p">:</span> <span class="n">Employees</span><span class="p">)</span>  <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">old_employee_info</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_employees</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">_employees</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">new_employee_info</span><span class="p">)</span>
@@ -558,10 +570,10 @@
 <section id="id2">
 <h3>Behaviour verification<a class="headerlink" href="#id2" title="Permalink to this heading">#</a></h3>
 <p>For our behaviour-verification test suite, the code change is more problematic. The test suite should fail, and it should state that the <code class="docutils literal notranslate"><span class="pre">delete</span></code> method was not called. The only way to fix the test suite is to compare the implementation details for the old and new versions of <code class="docutils literal notranslate"><span class="pre">capitalise_employees_names</span></code>, and to update the test accordingly. Of course, in this simple example the fixes are manageable:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestEmployeeAPIHelperFunctions</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">TestEmployeeAPIHelperFunctions</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
     
     <span class="nd">@patch</span><span class="p">(</span><span class="s1">&#39;api.EmployeeAPI&#39;</span><span class="p">,</span> <span class="n">autospec</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">test_capitalise_employees_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mock_api</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_capitalise_employees_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mock_api</span><span class="p">):</span>
         <span class="n">mock_api</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">return_value</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;john&quot;</span><span class="p">:</span> <span class="s2">&quot;sales&quot;</span><span class="p">,</span> <span class="s2">&quot;Alice&quot;</span><span class="p">:</span> <span class="s2">&quot;legal&quot;</span><span class="p">}</span>
         <span class="n">capitalise_employees_names</span><span class="p">(</span><span class="n">mock_api</span><span class="p">)</span>
 

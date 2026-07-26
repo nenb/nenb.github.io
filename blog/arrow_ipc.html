@@ -336,7 +336,7 @@
   
   <i class="fa fa-calendar"></i>
   
-  31 October 2023
+  <span>31 October 2023</span>
   
 </h2>
 <ul>
@@ -377,6 +377,12 @@
   
   
   <li>
+    <a href="code_mode_sandboxing_local_llms.html">
+      04 May - Sandboxing Code Mode for Local LLM Agents
+    </a>
+  </li>
+  
+  <li>
     <a href="fragile_tests.html">
       16 October - Fragile Tests
     </a>
@@ -398,6 +404,12 @@
   <a href="archive.html">Archives</a>
 </h3>
 <ul>
+  
+  
+  <li>
+    <a href="2026.html">2026 (1)</a>
+  </li>
+  
   
   
   <li>
@@ -452,8 +464,8 @@
 <p><em>Binary payload for the ‘null’ schema</em></p>
 <p>I will only highlight the parts of this binary message that are particularly relevant to the encapsulated message format (for more details on Flatbuffers, root tables and vtables see <a class="reference external" href="https://github.com/mzaks/FlatBuffersSwift/wiki/FlatBuffers-Explained">here</a>). The first 8 bytes contain the bit flag to indicate the start of the message as well as the total size of the metadata in bytes. The remaining 48 bytes contain information that has been derived from the <code class="docutils literal notranslate"><span class="pre">Message.fbs</span></code> and <code class="docutils literal notranslate"><span class="pre">Schema.fbs</span></code> files. Byte 29 is important as it indicates that the subsequent binary payload has been produced using the ‘Schema’ message type (see the <code class="docutils literal notranslate"><span class="pre">MessageHeader</span></code> type in <code class="docutils literal notranslate"><span class="pre">Message.fbs</span></code> for more details). Byte 30 is important as it indicates the version of the format to use.</p>
 <p>To produce this binary message from scratch, it’s necessary to first compile the Flatbuffers definition files using the <a class="reference external" href="https://flatbuffers.dev/flatbuffers_guide_building.html"><code class="docutils literal notranslate"><span class="pre">flatc</span></code></a> schema compiler. I did this for Python and reproduced the binary message using the following code:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">flatbuffers</span>
-<span class="kn">from</span> <span class="nn">org.apache.arrow.flatbuf</span> <span class="kn">import</span> <span class="n">Message</span><span class="p">,</span> <span class="n">Schema</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">flatbuffers</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">org.apache.arrow.flatbuf</span><span class="w"> </span><span class="kn">import</span> <span class="n">Message</span><span class="p">,</span> <span class="n">Schema</span>
 
 <span class="c1"># Serialising: pyarrow.schema([])</span>
 
@@ -500,7 +512,7 @@
 <section id="an-example">
 <h3>An example<a class="headerlink" href="#an-example" title="Permalink to this heading">#</a></h3>
 <p>I will attempt to explain the streaming protocol in more detail by serialising an Arrow array containing a single <code class="docutils literal notranslate"><span class="pre">int32</span></code> value, and whose column name is <code class="docutils literal notranslate"><span class="pre">my_column_name</span></code>. To do this, I first have to produce a schema message. The code for this is similar to the code at the beginning of this TIL (but note that here the binary payload needs to be padded with an extra 4 bytes to match the Arrow encapsulated message format definition):</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">org.apache.arrow.flatbuf</span> <span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">Int</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">org.apache.arrow.flatbuf</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">Int</span>
 
 <span class="c1"># Serialising: pa.schema([(&#39;my_column_name&#39;, pa.int32())]) </span>
 
@@ -541,7 +553,7 @@
 </pre></div>
 </div>
 <p>Next, I need to produce a record batch message. This message is then followed by the actual data arrays in the Arrow format:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">org.apache.arrow.flatbuf</span> <span class="kn">import</span> <span class="n">Buffer</span><span class="p">,</span> <span class="n">FieldNode</span><span class="p">,</span> <span class="n">RecordBatch</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">org.apache.arrow.flatbuf</span><span class="w"> </span><span class="kn">import</span> <span class="n">Buffer</span><span class="p">,</span> <span class="n">FieldNode</span><span class="p">,</span> <span class="n">RecordBatch</span>
 
 <span class="c1"># Serialising: pyarrow.record_batch([pyarrow.array([1,], type=pyarrow.int32()),], names=[&#39;my_column_name&#39;])</span>
 
@@ -624,6 +636,14 @@
   </span>
   <span class="ablog__spacer">&nbsp;</span>
   <span class="ablog__next">
+    
+    
+    <a href="code_mode_sandboxing_local_llms.html">
+      <span>Sandboxing Code Mode for Local LLM Agents</span>
+      
+      <i class="fa fa-arrow-circle-right" ></i>
+      
+    </a>
     
   </span>
 </div>
