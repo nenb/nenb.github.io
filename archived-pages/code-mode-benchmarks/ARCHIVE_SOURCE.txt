@@ -1,0 +1,5 @@
+Archived from: https://codemode-benchmarks.pages.dev/
+Immutable deployment: https://35e9169a.codemode-benchmarks.pages.dev/
+Cloudflare deployment ID: 35e9169a-23e3-4a34-9fa2-75f2b78149a8
+Archived on: 2026-07-26
+Report data generated at: 2026-05-01T13:49:39.466685+00:00

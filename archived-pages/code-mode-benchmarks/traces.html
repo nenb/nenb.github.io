@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trace explorer · Code-mode benchmark matrix</title>
+    <link rel="stylesheet" href="styles.css?v=llm-tool-calls-section-1" />
+  </head>
+  <body>
+    <header class="hero hero--subpage">
+      <div class="hero__grid"></div>
+      <div class="hero__content">
+        <p class="eyebrow">Trace explorer · local benchmark records</p>
+        <h1>Attempt traces</h1>
+        <p class="lede">
+          Inspect every saved run behind the aggregate report. Traces are collapsed by default and include tool calls, code calls, prompts, final output, raw JSON, errors, timing, and usage metadata.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="index.html">Back to report</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="attempts">
+        <div class="section__heading row-heading">
+          <div>
+            <p class="eyebrow">Trace explorer</p>
+            <h2>Every attempt</h2>
+          </div>
+          <button class="button" id="collapseAll">Collapse all traces</button>
+        </div>
+
+        <div class="filters" aria-label="attempt filters">
+          <label>
+            Model
+            <select id="modelFilter"></select>
+          </label>
+          <label>
+            Runner
+            <select id="runnerFilter"></select>
+          </label>
+          <label>
+            Scenario
+            <select id="scenarioFilter"></select>
+          </label>
+          <label>
+            Outcome
+            <select id="outcomeFilter">
+              <option value="all">All outcomes</option>
+              <option value="core_pass">Logically correct</option>
+              <option value="core_fail">Not logically correct</option>
+              <option value="clean_pass">Production ready</option>
+              <option value="execution_error">Execution error</option>
+            </select>
+          </label>
+          <label class="filters__search">
+            Search trace text
+            <input id="searchFilter" type="search" placeholder="refund, P1, ROOM-VID-2…" />
+          </label>
+        </div>
+
+        <div class="attempt-summary" id="attemptSummary"></div>
+        <div class="attempt-list" id="attemptList"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><a href="index.html">Back to report</a> · Static report generated from local JSONL benchmark traces. Data file: <code>data/report-data.json</code>.</p>
+    </footer>
+
+    <script src="app.js?v=default-4b-1"></script>
+  </body>
+</html>
