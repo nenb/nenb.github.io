@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local agent benchmarks</title>
+    <link rel="stylesheet" href="styles.css?v=llm-tool-calls-section-1" />
+  </head>
+  <body>
+    <header class="hero hero--report">
+      <div class="hero__grid"></div>
+      <div class="hero__content">
+        <p class="eyebrow">Tool-calling agent evaluation</p>
+        <h1>Local agent benchmarks</h1>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#scoreboard">View scoreboard</a>
+          <a class="button" href="traces.html">Inspect traces</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section--tight" id="intro">
+        <div class="section__heading">
+          <p class="eyebrow">Why this comparison exists</p>
+          <h2>Evaluating agents</h2>
+        </div>
+        <div class="intro-panel">
+          <p class="intro-panel__lead">
+            In <a href="https://simonwillison.net/2025/Sep/18/agents/">his post on agents</a>, Simon Willison defined an agent as an <q>LLM that runs tools in a loop to achieve a goal</q>.
+            This leaderboard takes that definition literally, measuring how the choice of LLM and tool-calling framework affects task completion.
+          </p>
+          <p>
+            This benchmark compares two distinct approaches to tool-calling.
+            Direct tool calling asks the model to choose one structured function call at a time, receive the result, and decide the next call.
+            Code-mode variants expose a programming environment instead, so the model can loop, branch, inspect intermediate values, reuse variables, and compose multiple tool calls inside one execution.
+          </p>
+          <p>
+            The code-mode comparison is grounded in Cloudflare's <a href="https://blog.cloudflare.com/code-mode/">Code Mode</a>, which gives the model a programming environment for tool use, and in Pydantic's <a href="https://pydantic.dev/articles/pydantic-monty">Monty</a>, which explains Pydantic's restricted code-mode approach.
+            This leaderboard evaluates Monty against direct tool calling and against a Python equivalent of Code Mode: Cpython running in Docker.
+          </p>
+          <p>
+            Everything here is done in Python using <a href="https://ai.pydantic.dev/">pydantic-ai</a>.
+            That means the results are not a pure measure of agent capability: Pydantic system prompts, tool schemas, retry behavior, and the choice of Python as the orchestration language can also affect outcomes.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="scoreboard">
+        <div class="section__heading row-heading">
+          <div>
+            <p class="eyebrow">Scoreboard</p>
+            <h2>Agent performance</h2>
+          </div>
+          <div class="score-controls">
+            <div class="score-control">
+              <span class="control-label">Model</span>
+              <div class="segmented" id="heatmapModelToggle" role="group" aria-label="model selection"></div>
+            </div>
+            <div class="score-control">
+              <span class="control-label">Metric</span>
+              <div class="segmented" role="group" aria-label="metric selection">
+                <button class="segmented__button" data-metric="completed">Completed run</button>
+                <button class="segmented__button" data-metric="core_pass">Logically correct</button>
+                <button class="segmented__button is-active" data-metric="clean_pass">Production ready</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="method-card method-card--scoreboard">
+          <summary>How were attempts judged?</summary>
+          <p><strong>Completed run</strong>: the runner finished without an execution error.</p>
+          <p><strong>Logically correct</strong>: required business mutations appear in <code>tool_calls</code> with correct key values and no obviously harmful opposite action.</p>
+          <p><strong>Production ready</strong>: logically correct plus no tool errors and no duplicate state-changing actions.</p>
+          <p>A frontier model judged the saved traces after each run. The recorded tool calls were treated as the source of truth, while final prose was only context.</p>
+        </details>
+        <div class="panel">
+          <div class="panel__title">
+            <h3>Scenario x runner heatmap</h3>
+            <p id="heatmapCaption">Each cell is average score over five attempts.</p>
+          </div>
+          <div class="heatmap" id="heatmap"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>Static report generated from local JSONL benchmark traces. Data file: <code>data/report-data.json</code>.</p>
+    </footer>
+
+    <script src="app.js?v=default-4b-1"></script>
+  </body>
+</html>
