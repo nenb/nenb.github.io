@@ -60,7 +60,7 @@ blog_authors = {
     "Nick Byrne": ("Nick Byrne", "nenb.github.io"),
 }
 
-html_extra_path = []
+html_extra_path = ["archived-pages"]
 
 
 # Panels config

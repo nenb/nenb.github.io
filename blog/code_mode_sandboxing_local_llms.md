@@ -53,6 +53,8 @@ Pydantic AI's approach is more closely aligned with Python. Monty implements a s
 
 So, even though we are unlikely to be building a pure coding agent with local LLMs in the foreseeable future, sandboxes are still relevant for using code mode to run tools. I have been exploring two of the most common approaches, but it's an emerging field, with new solutions appearing regularly.
 
+Some of the results that underpin these conclusions were originally published at [codemode-benchmarks.pages.dev](https://codemode-benchmarks.pages.dev/). They are also available in an [archived benchmark report hosted with this blog](https://nenb.github.io/code-mode-benchmarks/), including the underlying traces.
+
 ## Takeaways
 
 If you're designing an agent around a local LLM, a few rules of thumb fall out of all this:
